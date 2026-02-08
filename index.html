@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Mona | Happy Propose Day 🌹</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    /* Animated Romantic Background */
+    .stars-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Message Card */
+    .popup {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 30px;
+      width: 85%;
+      max-width: 450px;
+      border-radius: 30px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+      animation: slideUp 1.5s ease;
+      z-index: 10;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 { color: #1a1a2e; margin-bottom: 20px; font-size: 2.2em; font-weight: 700; }
+    p { font-size: 1.1em; line-height: 1.8; color: #333; margin-bottom: 15px; }
+    
+    .heart-main { 
+      font-size: 70px; 
+      margin-bottom: 15px; 
+      display: inline-block;
+      animation: heartbeat 1.2s infinite; 
+      cursor: pointer; 
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      20% { transform: scale(1.25); }
+      40% { transform: scale(1.1); }
+      60% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* Falling Elements */
+    .falling {
+      position: absolute;
+      top: -20px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars-container" id="starField"></div>
+
+  <div class="popup">
+    <div class="heart-main" onclick="extraLove()">💍</div>
+    <h1>Happy Propose Day, Meri Jaan</h1>
+    <p>I don’t want to be your favorite or your best.<br>
+    I want to be your only and forget the rest.</p>
+    <p>Tumhare saath har din khubsurat hai,<br>
+    Kya tum hamesha ke liye mere banoge?</p>
+    <p style="font-weight: bold; color: #000;">— From the bottom of my heart 🖤</p>
+  </div>
+
+<script>
+  // Create Twinkling Stars
+  const starField = document.getElementById('starField');
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 'px';
+    star.style.width = size;
+    star.style.height = size;
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+    starField.appendChild(star);
+  }
+
+  // Falling Hearts and Roses
+  function spawnFalling(count = 10) {
+    const items = ['🖤', '🤍', '🌹', '✨'];
+    for (let i = 0; i < count; i++) {
+      const element = document.createElement('div');
+      element.className = 'falling';
+      element.innerHTML = items[Math.floor(Math.random() * items.length)];
+      element.style.left = Math.random() * 100 + '%';
+      element.style.fontSize = (Math.random() * 15 + 15) + 'px';
+      element.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      element.style.opacity = Math.random();
+      document.body.appendChild(element);
+      setTimeout(() => element.remove(), 6000);
+    }
+  }
+
+  function extraLove() {
+    spawnFalling(40);
+  }
+
+  // Start animations
+  setInterval(() => spawnFalling(3), 1000);
+  spawnFalling(20);
+</script>
+
+</body>
+</html>
